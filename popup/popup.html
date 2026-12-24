@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeliverBy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand__icon" src="../icons/icon48.png" alt="DeliverBy logo" />
+        <div class="brand__text">
+          <h1 class="brand__title">DeliverBy</h1>
+          <p class="brand__subtitle">Deadline-first delivery filter</p>
+        </div>
+      </div>
+      <span id="site-pill" class="site-pill site-pill--idle">Checking…</span>
+    </header>
+
+    <div id="notice-banner" class="notice" hidden></div>
+
+    <main class="controls">
+      <section class="field">
+        <div class="field__label-row">
+          <label for="deadline-input" class="field__label">Deliver on or before</label>
+          <span id="deadline-hint" class="field__hint"></span>
+        </div>
+        <input id="deadline-input" class="date-input" type="date" />
+      </section>
+
+      <section class="field">
+        <div class="field__label-row">
+          <label for="pincode-input" class="field__label">Delivery pincode</label>
+          <span id="pincode-hint" class="field__hint">Optional</span>
+        </div>
+        <div class="pincode-row">
+          <input
+            id="pincode-input"
+            class="date-input pincode-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="e.g. 560001 (auto if blank)"
+            autocomplete="postal-code"
+          />
+          <button id="pincode-clear-btn" class="pincode-clear" type="button" title="Clear saved pincode" hidden>Clear</button>
+        </div>
+        <p id="pincode-note" class="field__note" hidden></p>
+      </section>
+
+      <section class="field">
+        <span class="field__label">Late items</span>
+        <div class="segmented" role="radiogroup" aria-label="Display mode for late items">
+          <label class="segmented__option">
+            <input type="radio" name="mode" value="dim" checked />
+            <span>Dim / Fade</span>
+          </label>
+          <label class="segmented__option">
+            <input type="radio" name="mode" value="hide" />
+            <span>Hide</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="filter-btn" class="btn btn--primary" type="button">Filter Results</button>
+        <button id="reset-btn" class="btn btn--secondary" type="button" disabled>Reset Page</button>
+      </div>
+    </main>
+
+    <section class="summary" aria-live="polite">
+      <div class="stats">
+        <div class="stat stat--match">
+          <span class="stat__label">Matching</span>
+          <span id="count-match" class="stat__value">0</span>
+        </div>
+        <div class="stat stat--late">
+          <span class="stat__label">Too Late</span>
+          <span id="count-late" class="stat__value">0</span>
+        </div>
+        <div class="stat stat--unknown">
+          <span class="stat__label">Unknown</span>
+          <span id="count-unknown" class="stat__value">0</span>
+        </div>
+      </div>
+      <p id="status-line" class="status-line">Pick a deadline and click Filter Results.</p>
+    </section>
+
+    <footer class="privacy-footer">
+      Runs locally in your browser · No tracking · No data sent to us
+    </footer>
+  </div>
+
+  <script src="../content/siteConfig.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

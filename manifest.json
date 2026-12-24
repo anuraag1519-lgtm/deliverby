@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "DeliverBy — Delivery Deadline Filter",
+  "version": "1.0.0",
+  "description": "Filter Amazon India, Flipkart, Myntra, Ajio & Savana results by delivery deadline. Runs 100% locally in your browser.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DeliverBy",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.in/*"],
+      "js": ["content/siteConfig.js", "content/dateParser.js", "content/adapters/amazon.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.flipkart.com/*"],
+      "js": ["content/siteConfig.js", "content/dateParser.js", "content/adapters/flipkart.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.myntra.com/*"],
+      "js": ["content/siteConfig.js", "content/dateParser.js", "content/adapters/myntra.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.ajio.com/*"],
+      "js": ["content/siteConfig.js", "content/dateParser.js", "content/adapters/ajio.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.savana.com/*"],
+      "js": ["content/siteConfig.js", "content/dateParser.js", "content/adapters/savana.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
